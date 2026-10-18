@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-18",
+  "gameNumber": 2,
+  "game": "Tetrio",
+  "changes": [
+    {
+      "player": "Jan",
+      "change": 2
+    },
+    {
+      "player": "George",
+      "change": -1
+    },
+    {
+      "player": "Parker",
+      "change": -1
+    }
+  ]
+}
