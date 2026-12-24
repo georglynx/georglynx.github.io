@@ -14,10 +14,10 @@ const dataDir = path.join(__dirname, 'mahbles-data');
 const outFile = path.join(__dirname, 'mahbles-all.json');
 const distDir = path.join(__dirname, 'dist');
 
-// Everything the live site serves. Add new pages and assets here.
+// Everything the live site serves. HTML pages in the repo root are picked up
+// automatically; add any other new asset here.
 const SITE_FILES = [
-    'index.html',
-    'mahbles.html',
+    ...fs.readdirSync(__dirname).filter(f => f.endsWith('.html')),
     'script.js',
     'style.css',
     'mahbles-all.json',

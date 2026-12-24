@@ -1,8 +1,8 @@
 # Netlify configuration for georglynx.com
 
 [build]
-  # Only the files build-mahbles.js copies into dist/ go live. Add new pages or
-  # assets to SITE_FILES there.
+  # Only the files build-mahbles.js copies into dist/ go live. Root HTML pages
+  # are automatic; add other new assets to SITE_FILES there.
   publish = "dist"
   # Bundle mahbles-data/*.json into one mahbles-all.json so the Mahbles page
   # makes a single request instead of ~60 to the GitHub API on every visit.
