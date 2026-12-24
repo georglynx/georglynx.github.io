@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "gameNumber": 2,
+  "game": "Bopl Battle",
+  "changes": [
+    {
+      "player": "George",
+      "change": 4
+    },
+    {
+      "player": "Parker",
+      "change": -1
+    },
+    {
+      "player": "Jan",
+      "change": -3
+    }
+  ]
+}
