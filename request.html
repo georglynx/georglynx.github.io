@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Request a film - georglynx</title>
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <header class="page-header">
+    <h1>Request a film</h1>
+  </header>
+
+  <main class="request-page">
+    <p class="request-intro">Want something on the Plex? Tell me what it is and I'll have a look.</p>
+
+    <!-- Netlify Forms picks this up at deploy time and stores each submission.
+         Form detection must be switched on in the Netlify dashboard. -->
+    <form class="card request-form" name="plex-request" method="POST" action="/request-sent"
+          data-netlify="true" netlify-honeypot="website">
+      <input type="hidden" name="form-name" value="plex-request">
+      <input type="hidden" name="subject" value="New Plex request (%{submissionId})">
+
+      <p class="request-trap" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </p>
+
+      <label for="title">Film or show</label>
+      <input type="text" id="title" name="title" required maxlength="200" autocomplete="off">
+
+      <label for="year">Year <span class="optional">(optional, helps with remakes)</span></label>
+      <input type="text" id="year" name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+             title="A four-digit year, like 1927" autocomplete="off">
+
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" required maxlength="100" autocomplete="name">
+
+      <label for="notes">Anything else? <span class="optional">(optional)</span></label>
+      <textarea id="notes" name="notes" rows="3" maxlength="1000"></textarea>
+
+      <button type="submit" class="btn-primary">Send request</button>
+    </form>
+  </main>
+
+</body>
+
+</html>

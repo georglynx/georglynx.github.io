@@ -546,3 +546,82 @@ section.card:has(#marbleChart) {
         min-height: 450px;
     }
 }
+
+/* ========================================
+   PLEX REQUEST FORM
+   ======================================== */
+
+.request-page {
+    max-width: 520px;
+}
+
+.request-intro {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 0;
+}
+
+.request-form label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.request-form .optional {
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.request-form input,
+.request-form textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--spacing-md);
+    padding: 12px;
+    font: inherit;
+    color: var(--text-primary);
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-hover);
+    border-radius: 6px;
+}
+
+.request-form textarea {
+    resize: vertical;
+}
+
+.request-form input:focus-visible,
+.request-form textarea:focus-visible,
+.btn-primary:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Spam trap: people never see it, bots fill it in, Netlify rejects those */
+.request-trap {
+    position: absolute;
+    left: -9999px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px 24px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--bg-primary);
+    background-color: var(--accent-primary);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.request-sent {
+    text-align: center;
+}
+
+.request-sent a {
+    color: var(--accent-primary);
+}
