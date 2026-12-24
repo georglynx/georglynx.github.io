@@ -95,6 +95,13 @@ function isMultiGameDate(date) {
     return (gamesPerDate[date] || 0) > 1;
 }
 
+// Escape text from the data files before it goes into innerHTML
+function esc(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+}
+
 function normalizePlayerName(name) {
     return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
 }
@@ -147,7 +154,7 @@ function getPlayerColor(player) {
     if (availableColors.length > 0) {
         playerColors[player] = availableColors[0];
     } else {
-        playerColors[player] = '#' + Math.floor(Math.random()*16777215).toString(16);
+        playerColors[player] = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
     }
 
     return playerColors[player];
@@ -494,15 +501,15 @@ function renderGameCard(game) {
         <div class="game-history-item card">
             <div class="game-history-header">
                 <span class="game-date-group">
-                    <span class="game-date">📅 ${game.date}</span>
+                    <span class="game-date">📅 ${esc(game.date)}</span>
                     ${number}
                 </span>
-                <span class="game-name">${game.game}</span>
+                <span class="game-name">${esc(game.game)}</span>
             </div>
             <div class="game-history-results">
                 ${generateGameResults(game)}
             </div>
-            ${game.notes ? `<div class="game-notes">📝 ${game.notes}</div>` : ''}
+            ${game.notes ? `<div class="game-notes">📝 ${esc(game.notes)}</div>` : ''}
         </div>
     `;
 }
@@ -512,7 +519,7 @@ function renderConflictBanner() {
 
     const items = [...dataConflicts.entries()].map(([key, count]) => {
         const [date, number] = key.split(' #');
-        return `${date} has ${count} games all numbered Game ${number}`;
+        return `${esc(date)} has ${count} games all numbered Game ${esc(number)}`;
     });
 
     return `
@@ -567,7 +574,7 @@ function generateGameResults(game) {
         }
         
         const sign = changeValue > 0 ? '+' : '';
-        html += `<span class="game-result ${changeClass}">${change.player} ${sign}${changeValue} ${changeIcon}</span>`;
+        html += `<span class="game-result ${changeClass}">${esc(change.player)} ${sign}${esc(changeValue)} ${changeIcon}</span>`;
     });
     
     return html;

@@ -492,9 +492,10 @@ footer {
 .game-notes {
     margin-top: var(--spacing-sm);
     padding: var(--spacing-xs);
-    background-color: rgba(187, 134, 252, 0.1);
+    background-color: rgba(255, 165, 0, 0.08);
     border-left: 3px solid var(--accent-primary);
     border-radius: 4px;
+    white-space: pre-line;
     font-size: 0.9rem;
     color: var(--text-secondary);
     font-style: italic;
